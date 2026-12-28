@@ -1,0 +1,155 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WidiaSpace</title>
+<meta name="claude:search" content="WidiaSpace adalah ruang kerja guru untuk data siswa, nilai, absensi, agenda, jadwal, karakter, dan tujuan pembelajaran. Tampilannya lembut bernuansa nude, terkunci password, dengan ekspor Excel.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{color-scheme:light;--bg:#f8efea;--card:#fffaf7;--ink:#54393a;--rose:#b97f78;--line:#ead7cd;--peach:#f3d3c0;--blush:#efd0d3;--sage:#d8dfcc;--lilac:#e1d3e2;--on:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2b2122;--card:#382b2c;--ink:#f6e6df;--rose:#dca59d;--line:#57423f;--peach:#6a4c40;--blush:#67434a;--sage:#47503e;--lilac:#52435a;--on:#2b2122}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2b2122;--card:#382b2c;--ink:#f6e6df;--rose:#dca59d;--line:#57423f;--peach:#6a4c40;--blush:#67434a;--sage:#47503e;--lilac:#52435a;--on:#2b2122}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 15px Quicksand,sans-serif}
+main{max-width:1000px;margin:auto;padding:16px}h1,h2,h3{font-family:'Cormorant Garamond',serif;margin:8px 0}h1{font-size:40px}h2{font-size:30px}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+button{cursor:pointer;font-weight:700}.p{background:var(--rose);color:var(--on);border-color:var(--rose)}
+nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}nav b{width:100%;font-size:13px}nav button{border-radius:99px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0}
+.hero{background:var(--blush);border-radius:120px 120px 22px 22px;text-align:center;padding:30px 16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stats div{border-radius:18px;padding:14px;background:var(--peach)}.stats div:nth-child(2){background:var(--sage)}.stats div:nth-child(3){background:var(--lilac)}.stats strong{display:block;font-size:28px}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:80px 80px 14px 14px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:4px;text-align:left;white-space:nowrap}th{background:var(--peach);padding:8px}td input{min-width:90px}td input[type=number]{width:70px;min-width:0}
+.g{display:flex;gap:8px;align-items:center;margin:6px 0}.g span{width:130px}.g i{height:18px;border-radius:9px;background:var(--rose)}
+label{display:grid;gap:3px;margin:8px 0}
+
+:root{--bg:#f4e6df;--card:#fffbf8;--ink:#4f3138;--rose:#a9646e;--line:#dfc1b8;--peach:#f1d5c4;--blush:#e9c3c4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2a1d21;--card:#39292e;--ink:#f8e8e2;--rose:#e0a5ac;--line:#66484f;--peach:#66473c;--blush:#6b404a}}
+:root[data-theme=dark]{--bg:#2a1d21;--card:#39292e;--ink:#f8e8e2;--rose:#e0a5ac;--line:#66484f;--peach:#66473c;--blush:#6b404a}
+body{background:var(--bg) radial-gradient(var(--line) 1.2px,transparent 1.6px) 0 0/22px 22px}
+.top,.hero h1{text-align:center}
+.top{background:var(--blush);border-radius:28px 28px 0 0;padding:14px 12px 8px;position:relative;margin-bottom:22px}
+.top:after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:radial-gradient(circle at 12px 0,var(--blush) 12px,transparent 12.5px) 0 0/24px 14px}
+.top h2,.hero h1{font:400 clamp(58px,15vw,108px)/1.15 'Great Vibes',cursive;margin:0;color:var(--ink)}
+.top .bar{justify-content:center;margin:4px 0}
+nav{background:var(--card);border-radius:22px;padding:12px;justify-content:center}nav b{text-align:center;font:700 22px 'Cormorant Garamond',serif;color:var(--rose)}
+.card{outline:1.5px dashed var(--line);outline-offset:-7px;padding:20px}
+.hero{border-radius:28px}
+h2,h3{color:var(--rose)}
+.stats div{border-radius:50% 50% 18px 18px/36% 36% 18px 18px;text-align:center;padding:22px 12px}
+</style></head><body><main id="app"><p>Membuka WidiaSpace…</p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ISI DUA BARIS INI dari dashboard Supabase
+const SUPABASE_URL='https://odnprgtmojqoewolqvfr.supabase.co';
+const SUPABASE_KEY='sb_publishable_FyE3DQV199K18Cpvk1rq3A_4B7gipIT';
+const EMAIL='guru@example.com'; // akun tetap, tidak perlu diketik
+let sb,userId;
+const ok=r=>{if(r.error)throw r.error;return r.data};
+function login(){return new Promise(done=>{const a=document.getElementById('app');
+a.innerHTML='<form class="hero card"><h1>WidiaSpace</h1><p><input id="pw" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" aria-label="PIN" required> <button class="p">Masuk</button></p><p id="er" role="alert"></p></form>';
+a.querySelector('form').onsubmit=async e=>{e.preventDefault();const r=await sb.auth.signInWithPassword({email:EMAIL,password:a.querySelector('#pw').value});if(r.error)return a.querySelector('#er').textContent='Gagal masuk. Periksa PIN dan internet.';userId=r.data.user.id;a.textContent='Memuat data…';done()}})}
+const docsT=()=>sb.from('docs');
+const store={doc:path=>({get:async()=>{const d=ok(await docsT().select('data').eq('path',path).maybeSingle());return{exists:!!d,data:()=>d.data}},set:async data=>ok(await docsT().upsert({user_id:userId,path,data}))}),get:async()=>({docs:ok(await docsT().select('path')).map(d=>({id:d.path}))})};
+const api={db:{collection:()=>store},user:{id:async()=>userId},
+downloads:{save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click()}},
+assets:{upload:async f=>{const id=Date.now()+'.'+f.name.split('.').pop();ok(await sb.storage.from('foto').upload(userId+'/'+id,f));return{id}}}};
+const fotoURL=async id=>ok(await sb.storage.from('foto').createSignedUrl(userId+'/'+id,3600)).signedUrl;
+window.claude={use:async name=>{if(!sb){sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false}});window.ready=login()}await window.ready;return api[name]}};
+async function gantiPassword(){const m=document.querySelector('main');const d=document.createElement('form');d.className='card';d.innerHTML='<input type="password" inputmode="numeric" pattern="[0-9]{8,}" required placeholder="PIN baru, minimal 8 angka"> <button class="p">Simpan</button>';m.append(d);d.onsubmit=async e=>{e.preventDefault();const r=await sb.auth.updateUser({password:d.querySelector('input').value});d.textContent=r.error?'Gagal mengganti PIN.':'PIN sudah diganti.'}}
+</script>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const uid=()=>Math.random().toString(36).slice(2,9);
+let col,dl,assets,meta,cache={},page='home',date=today(),filter='',pick='',timers={},chain=Promise.resolve(),status='';
+const ASPEK=['Jujur','Disiplin','Tanggung Jawab','Percaya Diri','Hormat & Patuh','Syukur & Sabar','Mandiri','Empati'];
+const n=(k,l)=>[k,l,'number'],t=(k,l)=>[k,l,'text'];
+const M={
+siswa:['Data siswa',[t('nama','Nama'),t('nisn','NISN'),['jk','L/P',['L','P']],t('ttl','Tempat, tgl lahir'),t('ortu','Orang tua'),t('hp','No. HP'),t('alamat','Alamat')]],
+nilai:['Daftar nilai',[['sid','Siswa','@siswa'],t('mapel','Mapel'),['smt','Smt',['1','2']],n('f','Formatif'),n('sub','Sub'),n('sm','Sumatif'),n('pr','Praktik'),n('us','Ujian Sekolah')]],
+agenda:['Agenda harian kelas',[['tgl','Tanggal','date'],t('jam','Jam ke'),t('mapel','Mapel'),t('keg','Materi / kegiatan'),t('cat','Catatan')]],
+jadwal:['Jadwal mengajar',[['hari','Hari',['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu']],t('jam','Jam'),t('kelas','Kelas'),t('mapel','Mapel')]],
+karakter:['Nilai karakter mingguan',[['tgl','Awal minggu','date'],['sid','Siswa','@siswa'],...ASPEK.map((a,i)=>['k'+i,a,['1','2','3','4','5']])]],
+tp:['Daftar TP',[t('mapel','Mapel'),['smt','Smt',['1','2']],t('kode','Kode'),t('tp','Tujuan pembelajaran')]],
+esiswa:['Kelas & siswa Inggris',[t('kelas','Kelas'),t('nama','Nama')]],
+enilai:['Nilai Bahasa Inggris',[['sid','Siswa','@esiswa'],n('f','Formatif'),n('sub','Sub Sumatif'),n('sm','Sumatif')]],
+ejadwal:['Jadwal mengajar Inggris',[['hari','Hari',['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu']],t('jam','Jam'),t('kelas','Kelas'),t('materi','Materi')]],
+etp:['TP Bahasa Inggris',[t('kelas','Kelas'),['smt','Smt',['1','2']],t('kode','Kode'),t('tp','Tujuan pembelajaran')]]};
+const total=r=>ASPEK.every((a,i)=>r['k'+i])?ASPEK.reduce((s,a,i)=>s+ +r['k'+i],0):'';
+const pred=x=>x===''?'':x>=36?'A':x>=31?'B':x>=25?'C':'Perlu bimbingan';
+
+const key=k=>meta.year.replace('/','-')+'_'+k;
+async function load(k){const d=key(k);if(!cache[d]){const s=col?await col.doc(d).get():null;cache[d]=s&&s.exists?JSON.parse(JSON.stringify(s.data())):{rows:k.startsWith('abs')?{}:[]}}return cache[d]}
+function note(m){status=m;const e=$('#st');if(e)e.textContent=m}
+function write(d,get){clearTimeout(timers[d]);note('Menyimpan…');timers[d]=setTimeout(()=>{chain=chain.then(async()=>{try{if(col)await col.doc(d).set(get());note(col?'Tersimpan':'Mode pratinjau: tidak tersimpan')}catch(e){note('Gagal menyimpan. Ubah lagi untuk mencoba.')}})},600)}
+const save=k=>{const d=key(k);write(d,()=>cache[d])};
+const saveMeta=()=>write('app',()=>meta);
+
+async function hash(p,salt){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function lock(){const fresh=!meta.pass;app.innerHTML=`<div class="hero card"><h1>WidiaSpace</h1><p>${fresh?'Buat password (minimal 6 karakter)':'Selamat datang kembali'}</p><input type="password" id="pw" aria-label="Password" placeholder="Password"> ${fresh?'<input type="password" id="pw2" placeholder="Ulangi password"> ':''}<button class="p" id="go">${fresh?'Simpan password':'Buka'}</button><p id="er" role="alert"></p></div>`;
+const go=async()=>{const p=$('#pw').value;if(fresh){if(p.length<6||p!==$('#pw2').value)return $('#er').textContent='Password minimal 6 karakter dan harus sama.';meta.salt=uid();meta.pass=await hash(p,meta.salt);saveMeta()}else if(await hash(p,meta.salt)!==meta.pass)return $('#er').textContent='Password salah.';render()};
+$('#go').onclick=go;app.onkeydown=e=>{if(e.key==='Enter'&&$('#pw'))go()}}
+
+function shell(body){const b=(k,l)=>`<button data-go="${k}" class="${page===k?'p':''}">${l}</button>`;
+app.innerHTML=`<header class="top"><h2>WidiaSpace</h2><div class="bar"><span>Tahun ajaran ${esc(meta.year)}</span><button id="lk">Kunci</button></div></header><nav>${b('home','Beranda')}${b('set','Pengaturan')}<b>Guru kelas</b>${b('siswa','Siswa')}${b('nilai','Nilai')}${b('abs','Absensi')}${b('agenda','Agenda')}${b('jadwal','Jadwal')}${b('karakter','Karakter')}${b('grafik','Grafik')}${b('tp','TP')}<b>Guru Bahasa Inggris</b>${b('esiswa','Kelas & siswa')}${b('enilai','Nilai')}${b('ejadwal','Jadwal')}${b('etp','TP')}</nav><small id="st" role="status">${esc(status)}</small>${body}`;
+app.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>{page=e.dataset.go;filter='';render()});$('#lk').onclick=()=>location.reload()}
+
+const names=list=>Object.fromEntries(list.map(s=>[s.id,(s.kelas?s.kelas+' · ':'')+s.nama]));
+async function aoa(k){const[,cols]=M[k],rows=(await load(k)).rows,src=cols.find(c=>String(c[2])[0]==='@'),nm=src?names((await load(src[2].slice(1))).rows):{};
+return[[...cols.map(c=>c[1]),...(k==='karakter'?['Total','Predikat']:[])],...rows.map(r=>[...cols.map(c=>c===src?nm[r[c[0]]]||'':c[2]==='number'&&r[c[0]]?+r[c[0]]:r[c[0]]||''),...(k==='karakter'?[total(r),pred(total(r))]:[])])]}
+async function absAoa(month){const s=(await load('siswa')).rows,a=(await load('abs-'+month)).rows,ds=Object.keys(a).sort();return[['Nama',...ds,'H','S','I','A'],...s.map(x=>{const v=ds.map(d=>a[d][x.id]||'');return[x.nama,...v,...['H','S','I','A'].map(c=>v.filter(y=>y===c).length)]})]}
+async function excel(sheets,name){if(!dl)return note('Unduhan hanya tersedia di halaman yang sudah terbit.');const wb=XLSX.utils.book_new();sheets.forEach(([s,d])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(d),s.slice(0,31)));
+try{await dl.save({filename:name+'.xlsx',data:new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])})}catch(e){note('Unduhan dibatalkan atau gagal.')}}
+
+async function table(k){const[title,cols]=M[k],doc=await load(k),lists={};for(const c of cols)if(String(c[2])[0]==='@')lists[c[2]]=(await load(c[2].slice(1))).rows;
+const src=cols.find(c=>lists[c[2]]),nm=src?names(lists[src[2]]):{};
+const gk=['esiswa','ejadwal','etp'].includes(k)?r=>r.kelas:k==='enilai'?r=>(lists['@esiswa'].find(s=>s.id===r.sid)||{}).kelas:k==='nilai'||k==='tp'?r=>r.mapel:null;
+const groups=gk?[...new Set(doc.rows.map(gk).filter(Boolean))]:[];
+const cell=(r,[f,l,ty])=>{const v=r[f]||'';if(Array.isArray(ty)||ty[0]==='@'){const o=Array.isArray(ty)?ty.map(x=>[x,x]):Object.entries(nm);return`<select data-f="${f}" aria-label="${l}"><option value="">-</option>${o.map(([a,b])=>`<option value="${esc(a)}"${a===v?' selected':''}>${esc(b)}</option>`).join('')}</select>`}return`<input data-f="${f}" aria-label="${l}" type="${ty}" value="${esc(v)}">`};
+shell(`<h2>${title}</h2><div class="bar"><button class="p" id="add">Tambah baris</button>${src?'<button id="fill">Masukkan semua siswa</button>':''}${gk?`<select id="fl"><option value="">Semua</option>${groups.map(g=>`<option${g===filter?' selected':''}>${esc(g)}</option>`).join('')}</select>`:''}<button id="ex">Unduh Excel</button></div>
+${k==='karakter'?'<p>Skor tiap aspek 1–5. A: 36–40, B: 31–35, C: 25–30.</p>':''}${['tp','etp','esiswa'].includes(k)?`<div class="card"><label>${k==='tp'?'Mapel':'Kelas'}<input id="bg"></label><label>Input sekaligus, satu ${k==='esiswa'?'nama':'TP'} per baris<textarea id="bt" rows="4"></textarea></label><button id="bulk">Tambahkan semua</button></div>`:''}
+<div class="card scroll"><table><tr>${cols.map(c=>`<th>${c[1]}`).join('')}${k==='karakter'?'<th>Total<th>Predikat':''}<th></tr>${doc.rows.map((r,i)=>filter&&gk(r)!==filter?'':`<tr data-i="${i}">${cols.map(c=>'<td>'+cell(r,c)).join('')}${k==='karakter'?`<td class="to">${total(r)}<td class="pr">${pred(total(r))}`:''}<td><button data-del aria-label="Hapus baris">Hapus</button></tr>`).join('')}</table>${doc.rows.length?'':'<p>Belum ada data. Tekan “Tambah baris” untuk mulai.</p>'}</div>`);
+const redo=()=>{save(k);table(k)};
+$('#add').onclick=()=>{filter='';doc.rows.push({id:uid(),...(k==='karakter'||k==='agenda'?{tgl:today()}:{})});redo()};
+if(src)$('#fill').onclick=()=>{const have=new Set(doc.rows.filter(r=>k!=='karakter'||r.tgl===today()).map(r=>r.sid));lists[src[2]].forEach(s=>have.has(s.id)||doc.rows.push({id:uid(),sid:s.id,...(k==='karakter'?{tgl:today()}:{})}));redo()};
+if(gk)$('#fl').onchange=e=>{filter=e.target.value;table(k)};
+if($('#bulk'))$('#bulk').onclick=()=>{const g=$('#bg').value.trim();$('#bt').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>doc.rows.push(k==='tp'?{id:uid(),mapel:g,tp:x}:k==='etp'?{id:uid(),kelas:g,tp:x}:{id:uid(),kelas:g,nama:x}));redo()};
+$('#ex').onclick=async()=>excel([[title,await aoa(k)]],title);
+const tb=$('table');tb.oninput=e=>{const tr=e.target.closest('tr'),r=doc.rows[tr.dataset.i];r[e.target.dataset.f]=e.target.value;if(k==='karakter'){tr.querySelector('.to').textContent=total(r);tr.querySelector('.pr').textContent=pred(total(r))}save(k)};
+tb.onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;if(b.textContent==='Hapus')return b.textContent='Yakin hapus?';doc.rows.splice(b.closest('tr').dataset.i,1);redo()}}
+
+async function absen(){const s=(await load('siswa')).rows,m=date.slice(0,7),doc=await load('abs-'+m),day=doc.rows[date]||{};
+shell(`<h2>Absensi harian</h2><div class="bar"><input type="date" id="d" value="${date}"><button class="p" id="all">Tandai semua hadir</button><button id="ex">Unduh rekap bulan ini</button></div><div class="card scroll"><table><tr><th>Nama<th>Kehadiran</tr>${s.map(x=>`<tr><td>${esc(x.nama)}<td><select data-s="${x.id}"><option value="">-</option>${[['H','Hadir'],['S','Sakit'],['I','Izin'],['A','Alpa']].map(([v,l])=>`<option value="${v}"${day[x.id]===v?' selected':''}>${l}</option>`).join('')}</select>`).join('')}</table>${s.length?'':'<p>Isi Data siswa dulu.</p>'}</div>`);
+$('#d').onchange=e=>{date=e.target.value||today();absen()};$('table').onchange=e=>{(doc.rows[date]??={})[e.target.dataset.s]=e.target.value;save('abs-'+m)};
+$('#all').onclick=()=>{doc.rows[date]=Object.fromEntries(s.map(x=>[x.id,day[x.id]||'H']));save('abs-'+m);absen()};$('#ex').onclick=async()=>excel([['Absensi '+m,await absAoa(m)]],'Absensi '+m)}
+
+async function grafik(){const s=(await load('siswa')).rows,v=(await load('nilai')).rows,c=(await load('karakter')).rows;if(!s.some(x=>x.id===pick))pick=s[0]?.id;
+const bar=(l,x,max)=>`<div class="g"><span>${esc(l)}</span><i style="width:${x/max*55}%"></i>${Math.round(x*10)/10}</div>`;
+const avg=[['f','Formatif'],['sub','Sub Sumatif'],['sm','Sumatif'],['pr','Praktik'],['us','Ujian Sekolah']].map(([f,l])=>{const a=v.filter(r=>r.sid===pick&&r[f]).map(r=>+r[f]);return a.length?bar(l,a.reduce((p,q)=>p+q)/a.length,100):''}).join('');
+const kar=c.filter(r=>r.sid===pick&&total(r)!=='').sort((a,b)=>String(a.tgl).localeCompare(b.tgl)).map(r=>bar(r.tgl+' ('+pred(total(r))+')',total(r),40)).join('');
+shell(`<h2>Perkembangan siswa</h2><select id="pk">${s.map(x=>`<option value="${x.id}"${x.id===pick?' selected':''}>${esc(x.nama)}</option>`).join('')}</select><div class="card"><h3>Rata-rata nilai</h3>${avg||'Belum ada nilai.'}</div><div class="card"><h3>Karakter per minggu</h3>${kar||'Belum ada nilai karakter lengkap.'}</div>`);$('#pk').onchange=e=>{pick=e.target.value;grafik()}}
+
+async function home(){const s=await load('siswa'),e=await load('esiswa'),j=[...(await load('jadwal')).rows,...(await load('ejadwal')).rows],h=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][new Date().getDay()],p=meta.profile;
+shell(`<div class="hero card"><h1>Halo, ${esc(p.nama||'Bu Widia')}</h1><p>${esc(p.moto||'Semoga hari mengajarmu menyenangkan.')}</p></div><div class="stats"><div><strong>${s.rows.length}</strong>siswa di kelasmu</div><div><strong>${e.rows.length}</strong>siswa Bahasa Inggris</div><div><strong>${j.filter(x=>x.hari===h).length}</strong>jadwal hari ${h}</div></div>
+<div class="card"><h3>Galeri</h3><div class="ph">${meta.photos.map(id=>`<figure style="margin:0"><img data-foto="${esc(id)}" alt="Foto galeri"><button data-rm="${esc(id)}">Hapus foto</button></figure>`).join('')}</div>${assets?'<label>Tambah foto<input type="file" id="f" accept="image/*" multiple></label>':'<p>Unggah foto tersedia di halaman yang sudah terbit.</p>'}</div>
+<div class="card"><h3>Profil</h3>${[['nama','Nama'],['nip','NIP / NUPTK'],['sekolah','Sekolah'],['kelas','Wali kelas'],['hp','No. HP'],['moto','Moto']].map(([k,l])=>`<label>${l}<input data-p="${k}" value="${esc(p[k])}"></label>`).join('')}</div>`);
+app.querySelectorAll('[data-p]').forEach(i=>i.oninput=()=>{p[i.dataset.p]=i.value;saveMeta()});
+app.querySelectorAll('[data-foto]').forEach(async i=>i.src=await fotoURL(i.dataset.foto));
+if($('#f'))$('#f').onchange=async ev=>{try{for(const f of ev.target.files){meta.photos.push((await assets.upload(f)).id);saveMeta()}home()}catch(x){note('Foto gagal diunggah. Coba foto JPG yang lebih kecil.')}};
+app.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{meta.photos=meta.photos.filter(x=>x!==b.dataset.rm);saveMeta();home()})}
+
+function settings(){shell(`<h2>Pengaturan</h2><div class="card"><h3>Unduh semua data</h3><p>Semua menu tahun ajaran ini dalam satu file Excel.</p><button class="p" id="all">Unduh semua</button></div>
+<div class="card"><h3>Tahun ajaran</h3><label>Buka tahun<select id="yr">${meta.years.map(y=>`<option${y===meta.year?' selected':''}>${esc(y)}</option>`).join('')}</select></label><label>Tahun baru<input id="ny" placeholder="2027/2028"></label><label><span><input type="checkbox" id="cp"> Salin daftar siswa dan jadwal</span></label><button id="mk">Buat tahun baru</button><p>Data tahun lama tetap tersimpan.</p></div>
+<div class="card"><h3>Ganti PIN</h3><button id="cg">Buat PIN baru</button></div>`);
+$('#all').onclick=async()=>{note('Menyiapkan file…');const out=[['Profil',Object.entries({'Tahun ajaran':meta.year,Nama:meta.profile.nama,'NIP / NUPTK':meta.profile.nip,Sekolah:meta.profile.sekolah,'Wali kelas':meta.profile.kelas,'No. HP':meta.profile.hp,Moto:meta.profile.moto})]];for(const k in M)out.push([M[k][0].replace(/&/g,'dan'),await aoa(k)]);
+const pre=key('abs-'),ms=new Set(Object.keys(cache).filter(x=>x.startsWith(pre)).map(x=>x.slice(pre.length)));if(col)(await col.get()).docs.forEach(d=>d.id.startsWith(pre)&&ms.add(d.id.slice(pre.length)));
+for(const m of [...ms].sort())out.push(['Absensi '+m,await absAoa(m)]);excel(out,'WidiaSpace '+meta.year.replace('/','-'))};
+$('#yr').onchange=e=>{meta.year=e.target.value;saveMeta();settings()};
+$('#mk').onclick=async()=>{const y=$('#ny').value.trim();if(!/^\d{4}\/\d{4}$/.test(y)||meta.years.includes(y))return note('Tulis tahun baru dengan format 2027/2028.');const copy=$('#cp').checked?['siswa','esiswa','jadwal','ejadwal']:[],old={};for(const k of copy)old[k]=await load(k);meta.years.push(y);meta.year=y;for(const k of copy){cache[key(k)]=JSON.parse(JSON.stringify(old[k]));save(k)}saveMeta();settings()};
+$('#cg').onclick=()=>{gantiPassword()}}
+
+async function render(){try{await({home,abs:absen,grafik,set:settings}[page]||(()=>table(page)))()}catch(e){note('Data gagal dimuat. Muat ulang halaman.')}}
+(async()=>{try{if(window.claude){const db=await claude.use('db'),user=await claude.use('user');if(db&&user)col=db.collection('data/users/'+await user.id());dl=await claude.use('downloads');assets=await claude.use('assets');if(!col)return app.textContent='Silakan masuk untuk membuka data.'}
+const s=col?await col.doc('app').get():null;meta=s&&s.exists?JSON.parse(JSON.stringify(s.data())):{year:'2026/2027',years:['2026/2027'],profile:{},photos:[]};render()}catch(e){app.textContent='Data gagal dimuat. Periksa internet, lalu muat ulang.'}})();
+</script></body></html>
