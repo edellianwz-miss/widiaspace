@@ -126,6 +126,9 @@ main:has(.brd){max-width:1180px;padding:8px 24px}
 .sapa .foto{margin:0;gap:4px}.sapa .foto img,.slot{width:34px;height:34px;border-radius:50%;object-fit:cover}
 .slot{display:grid;place-items:center;border:2px dashed var(--card);background:var(--bg);font-size:14px}
 @media(min-width:900px){.sapa .isi{padding:8px 20px;gap:16px}.sapa .foto{gap:10px}.sapa .foto img,.sapa .slot{width:clamp(56px,10vh,82px);height:clamp(56px,10vh,82px)}}
+
+#pres{display:flex;flex-direction:column;min-height:70vh;background:var(--card);color:var(--ink)}#isiSlide{flex:1;text-align:center;overflow:auto;font-size:17px}#pres .bar{justify-content:center}#isiSlide .g{text-align:left}#isiSlide .g span{width:40%}
+#pres:fullscreen{padding:4vh 8vw;font-size:22px}#pres:fullscreen #isiSlide{font-size:24px}#pres:fullscreen h2{font-size:52px}
 </style></head><body><main id="app"><p>Membuka WidiaSpace…</p></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -369,8 +372,23 @@ const nama=`Laporan Kesiswaan ${BULAN[rb.m]} ${rb.y}`;await dl.save({filename:na
 async function btSheets(){const p=(await load('btprogram')).rows,s=(await load('btprestasi')).rows;return[['Program',[['Nama','Tujuan','Mulai','Selesai','Target','Status','Tanggal update','Persen','Catatan','Kendala','Tindak lanjut'],...p.flatMap(x=>(x.log?.length?x.log:[{}]).map(l=>[x.nama,x.tujuan,x.mulai,x.selesai,x.target,x.status,l.tgl,l.persen,l.catatan,l.kendala,l.tindak]))]],['Prestasi',[['Kegiatan','Siswa','Tingkat','Capaian','Tanggal'],...s.map(x=>[x.nama,x.siswa,x.tingkat,x.hasil,x.tgl])]]]}
 IC.btd=IC.grafik;IC.btp=IC.agenda;IC.bts=IC.enilai;IC.btl=IC.nilai;
 IC.bt=IC.tp;
-function btHub(){shell(`<h2>Beyond Teaching</h2><nav class="hub">${[['btd','Dashboard'],['btp','Program'],['bts','Prestasi'],['btl','Laporan']].map(([k,l])=>`<button data-go="${k}"><i>${art(k)}</i>${l}</button>`).join('')}</nav>`)}
-async function render(){M.siswa[0]='Data siswa kelas '+kelasKini();try{await({home,profil,abs:absen,grafik,set:settings,bt:btHub,btd:btDash,btp:btProgram,bts:btPrestasi,btl:btLaporan,nilai:()=>nilaiPage('nilai'),enilai:()=>nilaiPage('enilai')}[page]||(()=>table(page)))()}catch(e){note('Data gagal dimuat. Muat ulang halaman.')}}
+IC.btk=IC.etp;
+function btHub(){shell(`<h2>Beyond Teaching</h2><nav class="hub">${[['btd','Dashboard'],['btp','Program'],['bts','Prestasi'],['btl','Laporan'],['btk','Presentasi']].map(([k,l])=>`<button data-go="${k}"><i>${art(k)}</i>${l}</button>`).join('')}</nav>`)}
+let sl=0,slides=[];
+const potong=(a,n)=>Array.from({length:Math.ceil(a.length/n)},(_,i)=>a.slice(i*n,i*n+n));
+function tampilSlide(){const el=$('#isiSlide');if(!el)return;sl=Math.max(0,Math.min(sl,slides.length-1));el.innerHTML=slides[sl];$('#no').textContent=(sl+1)+' / '+slides.length}
+document.addEventListener('keydown',e=>{if(!$('#pres'))return;if(e.key==='ArrowRight'){sl++;tampilSlide()}if(e.key==='ArrowLeft'){sl--;tampilSlide()}});
+async function btKeseluruhan(){const p=(await load('btprogram')).rows,s=[...(await load('btprestasi')).rows].sort((a,b)=>b.tgl.localeCompare(a.tgl));
+const rata=p.length?Math.round(p.reduce((a,x)=>a+persen(x),0)/p.length):0,batang=x=>`<div class="g"><span>${esc(x.nama)}</span><i style="width:${persen(x)*.55}%"></i>${persen(x)}%</div>`;
+slides=[`<h2>Laporan Program Kesiswaan</h2><p>${esc(meta.profile.sekolah||'')} · Tahun ajaran ${esc(arsip||meta.year)}<br>${esc(meta.profile.nama||'')} · ${tglID(today())}</p><div class="stats"><div><strong>${p.length}</strong>Program</div>${STATUS.map(t=>`<div><strong>${p.filter(x=>x.status===t).length}</strong>${t}</div>`).join('')}<div><strong>${s.length}</strong>Prestasi & kegiatan</div></div><h3>Rata-rata kemajuan: ${rata}%</h3>`,
+...potong(p,7).map(g=>`<h3>Progres seluruh program</h3>${g.map(batang).join('')}`),
+...potong(p,2).map(g=>g.map(x=>{const l=terakhir(x)||{};return`<div class="card"><h3>${esc(x.nama)}</h3><p><b>${esc(x.status)} · ${persen(x)}%</b> · ${tglID(x.mulai)} – ${tglID(x.selesai)}</p><p>Target: ${esc(x.target||'-')}<br>Perkembangan terakhir: ${esc(l.catatan||'-')}<br>Kendala: ${esc(l.kendala||'-')}<br>Tindak lanjut: ${esc(l.tindak||'-')}</p></div>`}).join('')),
+...potong(s,6).map(g=>`<h3>Prestasi dan kegiatan siswa</h3>${g.map(x=>`<p><b>${esc(x.nama)}</b> · ${esc(x.siswa)}<br>${esc(x.tingkat)} · ${esc(x.hasil)} · ${tglID(x.tgl)}</p>`).join('')}`),
+'<h2 style="margin-top:20vh">Terima kasih</h2>'];sl=0;
+shell(`<div id="pres"><div id="isiSlide"></div><div class="bar"><button id="pv">‹ Sebelumnya</button><span id="no"></span><button class="p" id="nx">Berikutnya ›</button><button id="fs">Layar penuh</button></div></div>`);tampilSlide();
+$('#pv').onclick=()=>{sl--;tampilSlide()};$('#nx').onclick=()=>{sl++;tampilSlide()};
+$('#fs').onclick=()=>{if(document.fullscreenElement)return document.exitFullscreen();$('#pres').requestFullscreen?.().catch(()=>note('Layar penuh tidak tersedia di sini.'))}}
+async function render(){M.siswa[0]='Data siswa kelas '+kelasKini();try{await({home,profil,abs:absen,grafik,set:settings,btk:btKeseluruhan,bt:btHub,btd:btDash,btp:btProgram,bts:btPrestasi,btl:btLaporan,nilai:()=>nilaiPage('nilai'),enilai:()=>nilaiPage('enilai')}[page]||(()=>table(page)))()}catch(e){note('Data gagal dimuat. Muat ulang halaman.')}}
 (async()=>{try{if(window.claude){const db=await claude.use('db'),user=await claude.use('user');if(db&&user)col=db.collection('data/users/'+await user.id());dl=await claude.use('downloads');assets=await claude.use('assets');if(!col)return app.textContent='Silakan masuk untuk membuka data.'}
 const s=col?await col.doc('app').get():null;meta=s&&s.exists?JSON.parse(JSON.stringify(s.data())):{year:'2026/2027',years:['2026/2027'],profile:{},photos:[]};smt=meta.smt||'Ganjil';render()}catch(e){app.textContent='Data gagal dimuat. Periksa internet, lalu muat ulang.'}})();
 </script></body></html>
